@@ -52,7 +52,6 @@ export default function Home() {
     if (pollRef.current) clearInterval(pollRef.current);
 
     pollRef.current = setInterval(async () => {
-      // Get all task IDs that are still active
       const activeIds = tasks
         .filter((t) => t.state !== "completed" && t.state !== "error" && t.taskId)
         .map((t) => t.taskId);
@@ -81,7 +80,7 @@ export default function Home() {
             )
           );
         } catch {
-          // Server might be down
+          // server might be down
         }
       }
     }, 2000);
@@ -95,10 +94,11 @@ export default function Home() {
     const currentUrl = url.trim();
     if (!currentUrl) return;
 
-    // Prevent duplicate rows: a repeated submit of a URL that is already
-    // downloading/queued would otherwise render one bar per submit.
     const alreadyActive = tasks.some(
-      (t) => t.url === currentUrl && t.state !== "completed" && t.state !== "error"
+      (t) =>
+        t.url === currentUrl &&
+        t.state !== "completed" &&
+        t.state !== "error"
     );
     if (alreadyActive) {
       setUrl("");
@@ -124,7 +124,11 @@ export default function Home() {
       const res = await fetch("/api/download", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: currentUrl, tv_compat: tvCompat, audio_only: audioOnly }),
+        body: JSON.stringify({
+          url: currentUrl,
+          tv_compat: tvCompat,
+          audio_only: audioOnly,
+        }),
       });
 
       const data = await res.json();
@@ -140,11 +144,14 @@ export default function Home() {
         return;
       }
 
-      // Update the task with the real task_id
       setTasks((prev) =>
         prev.map((t) =>
           t.url === currentUrl && t.taskId === ""
-            ? { ...t, taskId: data.task_id, state: data.status === "started" ? "downloading" : "queued" }
+            ? {
+                ...t,
+                taskId: data.task_id,
+                state: data.status === "started" ? "downloading" : "queued",
+              }
             : t
         )
       );
@@ -194,25 +201,51 @@ export default function Home() {
     return s;
   };
 
+  const isConnected = serverStatus.includes("Connected");
+
   return (
     <div className="container">
+      {/* ── Header ── */}
       <h1>⬇️ Video Downloader</h1>
       <p className="subtitle">
-        Paste a link from YouTube, Instagram, TikTok, Twitter, and 1000+ sites
+        YouTube, Instagram, TikTok, Twitter, and 1000+ sites
       </p>
 
-      {/* Server status */}
-      <div className="card" style={{ padding: "10px 16px", fontSize: "0.8rem", marginBottom: "24px" }}>
+      {/* ── Server status pill ── */}
+      <div
+        className="card"
+        style={{ padding: "10px 18px", fontSize: "0.8rem", marginBottom: "28px" }}
+      >
         {serverLoading ? (
           <span className="skeleton-status-dot" />
         ) : (
-          <span style={{ color: serverStatus.includes("Connected") ? "#4caf50" : "#ffc107" }}>
-            ● {serverStatus}
+          <span
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              color: isConnected ? "#34d399" : "#fbbf24",
+            }}
+          >
+            <span
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: "50%",
+                background: isConnected ? "#34d399" : "#fbbf24",
+                boxShadow: isConnected
+                  ? "0 0 8px rgba(52,211,153,0.8)"
+                  : "0 0 8px rgba(251,191,36,0.8)",
+                flexShrink: 0,
+                display: "inline-block",
+              }}
+            />
+            {serverStatus}
           </span>
         )}
       </div>
 
-      {/* URL input — always enabled so user can queue multiple */}
+      {/* ── URL input ── */}
       <div className="input-group">
         <input
           type="text"
@@ -230,18 +263,21 @@ export default function Home() {
         </button>
       </div>
 
-      {/* Download options */}
-      <div style={{ marginTop: "16px", display: "flex", flexDirection: "column", gap: "8px" }}>
-        {/* Audio-only toggle */}
+      {/* ── Download options ── */}
+      <div
+        className="card"
+        style={{ padding: "16px 20px", marginBottom: "28px", display: "flex", flexDirection: "column", gap: "12px" }}
+      >
         <label
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "8px",
+            gap: "10px",
             fontSize: "0.9rem",
-            color: audioOnly ? "#4caf50" : "#999",
+            color: audioOnly ? "#a78bfa" : "rgba(255,255,255,0.6)",
             cursor: "pointer",
             fontWeight: audioOnly ? 600 : 400,
+            transition: "color 0.2s",
           }}
         >
           <input
@@ -249,24 +285,22 @@ export default function Home() {
             checked={audioOnly}
             onChange={(e) => {
               setAudioOnly(e.target.checked);
-              if (e.target.checked) {
-                setTvCompat(false); // Disable TV-compat when audio-only is selected
-              }
+              if (e.target.checked) setTvCompat(false);
             }}
           />
-          🎵 Audio only (download as M4A audio file)
+          🎵 Audio only — download as M4A
         </label>
 
-        {/* TV-compatible toggle */}
         {!audioOnly && (
           <label
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "8px",
+              gap: "10px",
               fontSize: "0.85rem",
-              color: "#999",
+              color: tvCompat ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.4)",
               cursor: "pointer",
+              transition: "color 0.2s",
             }}
           >
             <input
@@ -274,37 +308,85 @@ export default function Home() {
               checked={tvCompat}
               onChange={(e) => setTvCompat(e.target.checked)}
             />
-            TV-compatible format (H.264 · max 1080p) — plays on LCD/TV via USB
+            📺 TV-compatible (H.264 · max 1080p) — plays on LCD/TV via USB
           </label>
         )}
       </div>
 
-      {/* Active downloads */}
+      {/* ── Active downloads ── */}
       {activeTasks.length > 0 && (
         <div className="card">
-          <h3 style={{ marginBottom: "12px", fontSize: "1rem" }}>
-            ⬇️ Active ({activeTasks.length})
+          <h3
+            style={{
+              marginBottom: "16px",
+              fontSize: "0.85rem",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.8px",
+              color: "rgba(255,255,255,0.4)",
+            }}
+          >
+            ⬇️ Active — {activeTasks.length}
           </h3>
+
           {activeTasks.map((task, i) => (
-            <div key={task.taskId || i} style={{ marginBottom: i < activeTasks.length - 1 ? "16px" : 0 }}>
+            <div
+              key={task.taskId || i}
+              style={{
+                paddingBottom: i < activeTasks.length - 1 ? "18px" : 0,
+                marginBottom: i < activeTasks.length - 1 ? "18px" : 0,
+                borderBottom:
+                  i < activeTasks.length - 1
+                    ? "1px solid rgba(255,255,255,0.06)"
+                    : "none",
+              }}
+            >
               {task.state === "starting" && !task.taskId ? (
-                /* ── Skeleton row while backend hasn't responded yet ── */
+                /* skeleton while backend hasn't responded */
                 <>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
-                    <div className="skeleton-line" style={{ width: "55%" }} />
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: "12px",
+                    }}
+                  >
+                    <div className="skeleton-line" style={{ width: "52%" }} />
                     <div className="skeleton-badge" />
                   </div>
                   <div className="skeleton-bar" style={{ width: "100%" }} />
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      gap: "12px",
+                    }}
+                  >
                     <div className="skeleton-line" style={{ width: "32px" }} />
-                    <div className="skeleton-line" style={{ width: "80px" }} />
-                    <div className="skeleton-line" style={{ width: "60px" }} />
+                    <div className="skeleton-line" style={{ width: "72px" }} />
+                    <div className="skeleton-line" style={{ width: "56px" }} />
                   </div>
                 </>
               ) : (
                 <>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                    <span style={{ fontWeight: 600 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "flex-start",
+                      gap: "12px",
+                      marginBottom: "10px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontWeight: 600,
+                        fontSize: "0.95rem",
+                        lineHeight: 1.4,
+                        wordBreak: "break-all",
+                      }}
+                    >
                       {task.title || task.url}
                     </span>
                     <span className={`status-badge status-${task.state}`}>
@@ -326,6 +408,10 @@ export default function Home() {
                       {task.filename && <span>{task.filename}</span>}
                     </div>
                   </div>
+
+                  {task.error && (
+                    <div className="error-message">{task.error}</div>
+                  )}
                 </>
               )}
             </div>
@@ -333,14 +419,34 @@ export default function Home() {
         </div>
       )}
 
-      {/* Completed / Error tasks */}
+      {/* ── History ── */}
       {doneTasks.length > 0 && (
         <div className="card">
-          <h3 style={{ marginBottom: "12px", fontSize: "1rem" }}>📋 History</h3>
+          <h3
+            style={{
+              marginBottom: "12px",
+              fontSize: "0.85rem",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.8px",
+              color: "rgba(255,255,255,0.4)",
+            }}
+          >
+            📋 History
+          </h3>
           <ul className="history-list">
             {doneTasks.map((item, i) => (
-              <li key={item.taskId || i} style={{ display: "flex", justifyContent: "space-between" }}>
-                <span>{item.title || item.filename || item.url}</span>
+              <li key={item.taskId || i}>
+                <span
+                  style={{
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                    maxWidth: "75%",
+                  }}
+                >
+                  {item.title || item.filename || item.url}
+                </span>
                 <span className={`status-badge status-${item.state}`}>
                   {stateLabel(item.state)}
                 </span>
@@ -350,10 +456,17 @@ export default function Home() {
         </div>
       )}
 
-      {/* Supported sites hint */}
-      <div style={{ textAlign: "center", marginTop: "40px", color: "#555", fontSize: "0.8rem" }}>
-        Powered by yt-dlp — supports YouTube, Instagram, TikTok, Twitter, Reddit, Vimeo, and 1000+ sites
-      </div>
+      {/* ── Footer ── */}
+      <p
+        style={{
+          textAlign: "center",
+          marginTop: "48px",
+          color: "rgba(255,255,255,0.2)",
+          fontSize: "0.78rem",
+        }}
+      >
+        Powered by yt-dlp · YouTube · Instagram · TikTok · Twitter · Reddit · Vimeo · 1000+ sites
+      </p>
     </div>
   );
 }
