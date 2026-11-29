@@ -24,25 +24,69 @@ body {
   padding: 72px 20px 80px;
 }
 
-/* ── Heading ─────────────────────────────────────────────────── */
+/* ── Hero header ─────────────────────────────────────────────── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+.hero-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(129,140,248,0.2), rgba(192,132,252,0.2));
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a78bfa;
+  margin-bottom: 20px;
+  box-shadow:
+    0 0 30px rgba(167, 139, 250, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
 h1 {
   text-align: center;
-  font-size: 2.4rem;
+  font-size: 2.6rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  margin-bottom: 10px;
-  background: linear-gradient(100deg, #a78bfa, #818cf8, #c084fc);
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+  line-height: 1.1;
+  background: linear-gradient(120deg, #e0e7ff 0%, #a78bfa 40%, #c084fc 70%, #e879f9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 24px rgba(167, 139, 250, 0.35));
 }
 
 .subtitle {
   text-align: center;
   color: rgba(255, 255, 255, 0.4);
-  margin-bottom: 44px;
+  margin-bottom: 20px;
   font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.hero-tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(167, 139, 250, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  color: rgba(167, 139, 250, 0.8);
+  letter-spacing: 0.3px;
 }
 
 /* ── Glass card ──────────────────────────────────────────────── */
