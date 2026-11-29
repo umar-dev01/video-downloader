@@ -5,7 +5,9 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
   background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
   min-height: 100vh;
   color: #fff;
@@ -142,11 +144,26 @@ h1 {
   letter-spacing: 0.5px;
 }
 
-.status-starting { background: rgba(255, 193, 7, 0.2); color: #ffc107; }
-.status-downloading { background: rgba(33, 150, 243, 0.2); color: #2196f3; }
-.status-processing { background: rgba(156, 39, 176, 0.2); color: #ce93d8; }
-.status-completed { background: rgba(76, 175, 80, 0.2); color: #4caf50; }
-.status-error { background: rgba(244, 67, 54, 0.2); color: #f44336; }
+.status-starting {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+}
+.status-downloading {
+  background: rgba(33, 150, 243, 0.2);
+  color: #2196f3;
+}
+.status-processing {
+  background: rgba(156, 39, 176, 0.2);
+  color: #ce93d8;
+}
+.status-completed {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+}
+.status-error {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+}
 
 .error-message {
   color: #f44336;
@@ -211,4 +228,58 @@ h1 {
 .filesize {
   color: #888;
   font-size: 0.8rem;
+}
+
+/* ── Skeleton loading ─────────────────────────────────────────── */
+@keyframes skeleton-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.skeleton {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.skeleton-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  margin-bottom: 10px;
+}
+
+.skeleton-badge {
+  display: inline-block;
+  width: 80px;
+  height: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.skeleton-status-dot {
+  display: inline-block;
+  width: 160px;
+  height: 13px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  vertical-align: middle;
 }

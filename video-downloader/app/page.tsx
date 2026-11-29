@@ -20,6 +20,7 @@ export default function Home() {
   const [audioOnly, setAudioOnly] = useState(false);
   const [tasks, setTasks] = useState<DownloadTask[]>([]);
   const [serverStatus, setServerStatus] = useState<string>("checking...");
+  const [serverLoading, setServerLoading] = useState(true);
   const pollRef = useRef<NodeJS.Timeout | null>(null);
   const polledTasksRef = useRef<Set<string>>(new Set());
 
@@ -35,6 +36,7 @@ export default function Home() {
       } catch {
         setServerStatus("Server not running — start the Python backend first");
       }
+      setServerLoading(false);
     }
     checkServer();
   }, []);
@@ -201,9 +203,13 @@ export default function Home() {
 
       {/* Server status */}
       <div className="card" style={{ padding: "10px 16px", fontSize: "0.8rem", marginBottom: "24px" }}>
-        <span style={{ color: serverStatus.includes("Connected") ? "#4caf50" : "#ffc107" }}>
-          ● {serverStatus}
-        </span>
+        {serverLoading ? (
+          <span className="skeleton-status-dot" />
+        ) : (
+          <span style={{ color: serverStatus.includes("Connected") ? "#4caf50" : "#ffc107" }}>
+            ● {serverStatus}
+          </span>
+        )}
       </div>
 
       {/* URL input — always enabled so user can queue multiple */}
@@ -281,29 +287,47 @@ export default function Home() {
           </h3>
           {activeTasks.map((task, i) => (
             <div key={task.taskId || i} style={{ marginBottom: i < activeTasks.length - 1 ? "16px" : 0 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                <span style={{ fontWeight: 600 }}>
-                  {task.title || task.url}
-                </span>
-                <span className={`status-badge status-${task.state}`}>
-                  {stateLabel(task.state)}
-                </span>
-              </div>
+              {task.state === "starting" && !task.taskId ? (
+                /* ── Skeleton row while backend hasn't responded yet ── */
+                <>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
+                    <div className="skeleton-line" style={{ width: "55%" }} />
+                    <div className="skeleton-badge" />
+                  </div>
+                  <div className="skeleton-bar" style={{ width: "100%" }} />
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}>
+                    <div className="skeleton-line" style={{ width: "32px" }} />
+                    <div className="skeleton-line" style={{ width: "80px" }} />
+                    <div className="skeleton-line" style={{ width: "60px" }} />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                    <span style={{ fontWeight: 600 }}>
+                      {task.title || task.url}
+                    </span>
+                    <span className={`status-badge status-${task.state}`}>
+                      {stateLabel(task.state)}
+                    </span>
+                  </div>
 
-              <div className="progress-container">
-                <div className="progress-bar-bg">
-                  <div
-                    className="progress-bar"
-                    style={{ width: `${task.percent}%` }}
-                  />
-                </div>
-                <div className="progress-info">
-                  <span>{task.percent.toFixed(1)}%</span>
-                  {task.speed && <span>{formatSpeed(task.speed)}</span>}
-                  {task.eta && <span>ETA {formatEta(task.eta)}</span>}
-                  {task.filename && <span>{task.filename}</span>}
-                </div>
-              </div>
+                  <div className="progress-container">
+                    <div className="progress-bar-bg">
+                      <div
+                        className="progress-bar"
+                        style={{ width: `${task.percent}%` }}
+                      />
+                    </div>
+                    <div className="progress-info">
+                      <span>{task.percent.toFixed(1)}%</span>
+                      {task.speed && <span>{formatSpeed(task.speed)}</span>}
+                      {task.eta && <span>ETA {formatEta(task.eta)}</span>}
+                      {task.filename && <span>{task.filename}</span>}
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           ))}
         </div>
