@@ -10,7 +10,7 @@ interface DownloadTask {
   filename: string;
   title: string;
   error: string;
-  speed: number | null;
+  speed: number | null; 
   eta: number | null;
 }
 
@@ -489,7 +489,7 @@ export default function Home() {
             Source Code
           </a>
           <a
-            href="https://www.linkedin.com/in/umar-dev01"
+            href="https://www.linkedin.com/in/umar-tech-dev/"
             target="_blank"
             rel="noopener noreferrer"
             className="footer-link footer-link-linkedin"
