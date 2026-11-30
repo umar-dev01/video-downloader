@@ -291,6 +291,74 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
+/* ── Footer ──────────────────────────────────────────────────── */
+.site-footer {
+  margin-top: 56px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.footer-label {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: 0.3px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.footer-link:hover {
+  transform: translateY(-2px);
+}
+
+/* GitHub — dark glass with white tint */
+.footer-link-github {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.footer-link-github:hover {
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* LinkedIn — blue glass */
+.footer-link-linkedin {
+  background: rgba(10, 102, 194, 0.2);
+  border-color: rgba(10, 102, 194, 0.4);
+  color: #60a8f8;
+  box-shadow: 0 2px 12px rgba(10, 102, 194, 0.2);
+}
+
+.footer-link-linkedin:hover {
+  background: rgba(10, 102, 194, 0.3);
+  box-shadow: 0 6px 20px rgba(10, 102, 194, 0.35);
+}
+
 /* ── Skeleton loading ────────────────────────────────────────── */
 @keyframes skeleton-pulse {
   0%   { opacity: 1; }
