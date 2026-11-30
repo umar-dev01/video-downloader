@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Background rounded square -->
+  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
+  <!-- Subtle inner border highlight -->
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="url(#border)" stroke-opacity="0.4"/>
+  <!-- Download arrow -->
+  <line x1="16" y1="6" x2="16" y2="20" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+  <polyline points="10,15 16,21 22,15" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Tray base -->
+  <line x1="8" y1="26" x2="24" y2="26" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"  stop-color="#818cf8"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="border" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"  stop-color="white"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

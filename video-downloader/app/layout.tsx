@@ -4,6 +4,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Video Downloader",
   description: "Download videos from YouTube, Instagram, TikTok and more",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

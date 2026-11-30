@@ -472,17 +472,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* ── Footer ── */}
-      <p
-        style={{
-          textAlign: "center",
-          marginTop: "48px",
-          color: "rgba(255,255,255,0.2)",
-          fontSize: "0.78rem",
-        }}
-      >
-        Powered by yt-dlp · YouTube · Instagram · TikTok · Twitter · Reddit · Vimeo · 1000+ sites
-      </p>
+
     </div>
   );
 }
