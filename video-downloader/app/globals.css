@@ -339,12 +339,67 @@ h1 {
   font-size: 0.8rem;
 }
 
-/* ── Checkbox style ──────────────────────────────────────────── */
-input[type="checkbox"] {
-  accent-color: #a78bfa;
-  width: 15px;
-  height: 15px;
+/* ── Toggle switch ───────────────────────────────────────────── */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   cursor: pointer;
+  padding: 4px 0;
+}
+
+.toggle-row-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+.toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.toggle input:checked + .toggle-track {
+  background: linear-gradient(135deg, #818cf8, #a78bfa);
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transition: transform 0.25s, background 0.25s;
+  pointer-events: none;
+}
+
+.toggle input:checked ~ .toggle-thumb {
+  transform: translateX(18px);
+  background: #fff;
 }
 
 /* ── Footer ──────────────────────────────────────────────────── */

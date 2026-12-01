@@ -282,50 +282,46 @@ export default function Home() {
       {/* ── Download options ── */}
       <div
         className="card"
-        style={{ padding: "16px 20px", marginBottom: "28px", display: "flex", flexDirection: "column", gap: "12px" }}
+        style={{ padding: "16px 20px", marginBottom: "28px", display: "flex", flexDirection: "column", gap: "14px" }}
       >
-        <label
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            fontSize: "0.9rem",
-            color: audioOnly ? "#a78bfa" : "rgba(255,255,255,0.6)",
-            cursor: "pointer",
-            fontWeight: audioOnly ? 600 : 400,
-            transition: "color 0.2s",
-          }}
-        >
-          <input
-            type="checkbox"
-            checked={audioOnly}
-            onChange={(e) => {
-              setAudioOnly(e.target.checked);
-              if (e.target.checked) setTvCompat(false);
-            }}
-          />
-          🎵 Audio only — download as M4A
-        </label>
-
-        {!audioOnly && (
-          <label
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              fontSize: "0.85rem",
-              color: tvCompat ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.4)",
-              cursor: "pointer",
-              transition: "color 0.2s",
-            }}
-          >
+        {/* Audio only */}
+        <label className="toggle-row">
+          <span className="toggle-row-label" style={{ color: audioOnly ? "#c4b5fd" : "rgba(255,255,255,0.6)", fontWeight: audioOnly ? 600 : 400 }}>
+            🎵 Audio only — download as M4A
+          </span>
+          <span className="toggle">
             <input
               type="checkbox"
-              checked={tvCompat}
-              onChange={(e) => setTvCompat(e.target.checked)}
+              checked={audioOnly}
+              onChange={(e) => {
+                setAudioOnly(e.target.checked);
+                if (e.target.checked) setTvCompat(false);
+              }}
             />
-            📺 TV-compatible (H.264 · max 1080p) — plays on LCD/TV via USB
-          </label>
+            <span className="toggle-track" />
+            <span className="toggle-thumb" />
+          </span>
+        </label>
+
+        {/* TV compatible */}
+        {!audioOnly && (
+          <>
+            <div style={{ height: 1, background: "rgba(255,255,255,0.06)" }} />
+            <label className="toggle-row">
+              <span className="toggle-row-label" style={{ color: tvCompat ? "rgba(255,255,255,0.8)" : "rgba(255,255,255,0.4)" }}>
+                📺 TV-compatible (H.264 · max 1080p) — plays on LCD/TV via USB
+              </span>
+              <span className="toggle">
+                <input
+                  type="checkbox"
+                  checked={tvCompat}
+                  onChange={(e) => setTvCompat(e.target.checked)}
+                />
+                <span className="toggle-track" />
+                <span className="toggle-thumb" />
+              </span>
+            </label>
+          </>
         )}
       </div>
 
