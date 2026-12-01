@@ -35,10 +35,16 @@ body {
 }
 
 /* ── Layout ──────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 .container {
   max-width: 680px;
   margin: 0 auto;
   padding: 72px 20px 80px;
+  animation: fade-up 0.5s ease both;
 }
 
 /* ── Hero header ─────────────────────────────────────────────── */
@@ -321,13 +327,19 @@ h1 {
 }
 
 .history-list li {
-  padding: 12px 4px;
+  padding: 12px 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 0.9rem;
   gap: 12px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.history-list li:hover {
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .history-list li:last-child {

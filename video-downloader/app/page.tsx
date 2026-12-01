@@ -471,6 +471,11 @@ export default function Home() {
       {/* ── Footer ── */}
       <footer className="site-footer">
         <p className="footer-label">Open source · free to use · contributions welcome</p>
+        <p className="footer-label" style={{ marginTop: "-8px" }}>
+          Made with <span style={{ color: "#f87171" }}>♥</span> by{" "}
+          <a href="https://www.linkedin.com/in/umar-tech-dev/" target="_blank" rel="noopener noreferrer"
+            style={{ color: "#a78bfa", textDecoration: "none", fontWeight: 600 }}>Umar</a>
+        </p>
         <div className="footer-links">
           <a
             href="https://github.com/umar-dev01/video-downloader"
