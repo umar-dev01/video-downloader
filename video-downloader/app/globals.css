@@ -36,8 +36,14 @@ body {
 
 /* ── Layout ──────────────────────────────────────────────────── */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .container {
@@ -56,8 +62,17 @@ body {
 }
 
 @keyframes glow-ring {
-  0%, 100% { box-shadow: 0 0 24px rgba(167,139,250,0.25), inset 0 1px 0 rgba(255,255,255,0.1); }
-  50%       { box-shadow: 0 0 48px rgba(167,139,250,0.55), inset 0 1px 0 rgba(255,255,255,0.1); }
+  0%,
+  100% {
+    box-shadow:
+      0 0 24px rgba(167, 139, 250, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 48px rgba(167, 139, 250, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
 }
 
 .hero-icon {
@@ -119,10 +134,54 @@ h1 {
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.3px;
   background: rgba(167, 139, 250, 0.1);
   border: 1px solid rgba(167, 139, 250, 0.2);
   color: rgba(167, 139, 250, 0.8);
-  letter-spacing: 0.3px;
+}
+
+.hero-tag-yt {
+  background: rgba(255, 0, 0, 0.1);
+  border-color: rgba(255, 0, 0, 0.22);
+  color: #ff6b6b;
+}
+.hero-tag-ig {
+  background: rgba(228, 64, 95, 0.12);
+  border-color: rgba(228, 64, 95, 0.25);
+  color: #f472b6;
+}
+.hero-tag-tt {
+  background: rgba(0, 242, 234, 0.1);
+  border-color: rgba(0, 242, 234, 0.22);
+  color: #22d3ee;
+}
+.hero-tag-tw {
+  background: rgba(29, 161, 242, 0.12);
+  border-color: rgba(29, 161, 242, 0.25);
+  color: #60a5fa;
+}
+.hero-tag-more {
+  background: rgba(167, 139, 250, 0.1);
+  border-color: rgba(167, 139, 250, 0.22);
+  color: #a78bfa;
+}
+
+/* ── Status card accent ──────────────────────────────────────── */
+.status-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.status-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+  background: var(--status-color, #34d399);
+  box-shadow: 0 0 10px var(--status-color, #34d399);
 }
 
 /* ── Glass card ──────────────────────────────────────────────── */
@@ -389,7 +448,9 @@ h1 {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: background 0.25s, border-color 0.25s;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
 }
 
 .toggle input:checked + .toggle-track {
@@ -405,7 +466,9 @@ h1 {
   height: 16px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.6);
-  transition: transform 0.25s, background 0.25s;
+  transition:
+    transform 0.25s,
+    background 0.25s;
   pointer-events: none;
 }
 

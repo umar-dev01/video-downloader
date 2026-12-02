@@ -219,18 +219,23 @@ export default function Home() {
           Save videos from YouTube, Instagram, TikTok, Twitter, and 1000+ sites — fast.
         </p>
         <div className="hero-tags">
-          <span className="hero-tag">YouTube</span>
-          <span className="hero-tag">Instagram</span>
-          <span className="hero-tag">TikTok</span>
-          <span className="hero-tag">Twitter</span>
-          <span className="hero-tag">+ 1000 more</span>
+          <span className="hero-tag hero-tag-yt">YouTube</span>
+          <span className="hero-tag hero-tag-ig">Instagram</span>
+          <span className="hero-tag hero-tag-tt">TikTok</span>
+          <span className="hero-tag hero-tag-tw">Twitter</span>
+          <span className="hero-tag hero-tag-more">+ 1000 more</span>
         </div>
       </div>
 
       {/* ── Server status pill ── */}
       <div
-        className="card"
-        style={{ padding: "10px 18px", fontSize: "0.8rem", marginBottom: "28px" }}
+        className="card status-card"
+        style={{
+          padding: "10px 18px",
+          fontSize: "0.8rem",
+          marginBottom: "28px",
+          ["--status-color" as string]: isConnected ? "#34d399" : "#fbbf24",
+        }}
       >
         {serverLoading ? (
           <span className="skeleton-status-dot" />
