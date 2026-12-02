@@ -333,18 +333,7 @@ export default function Home() {
       {/* ── Active downloads ── */}
       {activeTasks.length > 0 && (
         <div className="card">
-          <h3
-            style={{
-              marginBottom: "16px",
-              fontSize: "0.85rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.8px",
-              color: "rgba(255,255,255,0.4)",
-            }}
-          >
-            ⬇️ Active — {activeTasks.length}
-          </h3>
+          <h3 className="section-title">⬇️ Active — {activeTasks.length}</h3>
 
           {activeTasks.map((task, i) => (
             <div
@@ -439,18 +428,7 @@ export default function Home() {
       {/* ── History ── */}
       {doneTasks.length > 0 && (
         <div className="card">
-          <h3
-            style={{
-              marginBottom: "12px",
-              fontSize: "0.85rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.8px",
-              color: "rgba(255,255,255,0.4)",
-            }}
-          >
-            📋 History
-          </h3>
+          <h3 className="section-title">📋 History</h3>
           <ul className="history-list">
             {doneTasks.map((item, i) => (
               <li key={item.taskId || i}>
