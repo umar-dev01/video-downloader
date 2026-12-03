@@ -313,6 +313,9 @@ h1 {
   cursor: pointer;
   transition: all 0.25s;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .btn-primary {
