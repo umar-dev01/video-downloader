@@ -302,6 +302,9 @@ export default function Home() {
         className="card"
         style={{ padding: "16px 20px", marginBottom: "28px", display: "flex", flexDirection: "column", gap: "14px" }}
       >
+        <p style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.8px", color: "rgba(255,255,255,0.3)", marginBottom: "2px" }}>
+          Download options
+        </p>
         {/* Audio only */}
         <label className="toggle-row">
           <span className="toggle-row-label" style={{ color: audioOnly ? "#c4b5fd" : "rgba(255,255,255,0.6)", fontWeight: audioOnly ? 600 : 400 }}>
