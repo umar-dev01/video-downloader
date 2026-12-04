@@ -219,8 +219,12 @@ h1 {
 }
 
 .card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(167, 139, 250, 0.35);
   transform: translateY(-1px);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(167, 139, 250, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* ── Section header accent ───────────────────────────────────── */
@@ -419,9 +423,9 @@ h1 {
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
   backdrop-filter: blur(8px);
   border: 1px solid transparent;
 }
