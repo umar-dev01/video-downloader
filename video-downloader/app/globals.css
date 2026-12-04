@@ -76,15 +76,15 @@ body {
 }
 
 .hero-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 22px;
+  width: 84px;
+  height: 84px;
+  border-radius: 26px;
   background: linear-gradient(
     135deg,
-    rgba(129, 140, 248, 0.2),
-    rgba(192, 132, 252, 0.2)
+    rgba(129, 140, 248, 0.25),
+    rgba(192, 132, 252, 0.25)
   );
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  border: 1px solid rgba(167, 139, 250, 0.4);
   backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
@@ -96,16 +96,16 @@ body {
 
 h1 {
   text-align: center;
-  font-size: 2.6rem;
+  font-size: 3rem;
   font-weight: 800;
-  letter-spacing: -1px;
+  letter-spacing: -1.5px;
   margin-bottom: 12px;
   line-height: 1.1;
   background: linear-gradient(
     120deg,
-    #e0e7ff 0%,
-    #a78bfa 40%,
-    #c084fc 70%,
+    #ffffff 0%,
+    #c4b5fd 30%,
+    #a78bfa 55%,
     #e879f9 100%
   );
   -webkit-background-clip: text;
