@@ -47,9 +47,9 @@ body {
 }
 
 .container {
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 72px 20px 80px;
+  padding: 60px 24px 80px;
   animation: fade-up 0.5s ease both;
 }
 
@@ -58,7 +58,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 44px;
+  margin-bottom: 36px;
 }
 
 @keyframes glow-ring {
