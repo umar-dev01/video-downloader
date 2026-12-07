@@ -456,15 +456,19 @@ export default function Home() {
           <ul className="history-list">
             {doneTasks.map((item, i) => (
               <li key={item.taskId || i}>
-                <span
-                  style={{
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                    maxWidth: "75%",
-                  }}
-                >
-                  {item.title || item.filename || item.url}
+                <span style={{ display: "flex", alignItems: "center", gap: "8px", overflow: "hidden" }}>
+                  {item.state === "completed" ? (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  ) : (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                  )}
+                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {item.title || item.filename || item.url}
+                  </span>
                 </span>
                 <span className={`status-badge status-${item.state}`}>
                   {stateLabel(item.state)}
