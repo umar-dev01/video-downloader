@@ -138,7 +138,9 @@ h1 {
   background: rgba(167, 139, 250, 0.1);
   border: 1px solid rgba(167, 139, 250, 0.2);
   color: rgba(167, 139, 250, 0.8);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
   cursor: default;
 }
 
@@ -287,7 +289,9 @@ h1 {
   justify-content: center;
   cursor: pointer;
   color: rgba(255, 255, 255, 0.5);
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
   padding: 0;
   flex-shrink: 0;
 }
@@ -366,6 +370,21 @@ h1 {
   color: #fff;
   box-shadow: 0 4px 20px rgba(129, 140, 248, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  transition: background 0.3s;
+}
+
+.btn-primary:active::after {
+  background: rgba(255, 255, 255, 0.15);
+  transition: none;
 }
 
 .btn-primary:hover {
@@ -374,7 +393,7 @@ h1 {
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.97);
 }
 
 .btn-primary:disabled {
