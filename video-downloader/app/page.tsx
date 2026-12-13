@@ -10,7 +10,7 @@ interface DownloadTask {
   filename: string;
   title: string;
   error: string;
-  speed: number | null; 
+  speed: number | null;
   eta: number | null;
 }
 
@@ -31,7 +31,7 @@ export default function Home() {
         const res = await fetch("/api/health");
         const data = await res.json();
         setServerStatus(
-          `Connected — ${data.aria2c ? "aria2c ✓ (16 connections)" : "native downloader (16 fragments)"}, saves to ${data.downloads_folder}`
+          `Connected — ${data.aria2c ? "aria2c ✓ (16 connections)" : "native downloader (16 fragments)"}, saves to ${data.downloads_folder}`,
         );
       } catch {
         setServerStatus("Server not running — start the Python backend first");
@@ -53,7 +53,9 @@ export default function Home() {
 
     pollRef.current = setInterval(async () => {
       const activeIds = tasks
-        .filter((t) => t.state !== "completed" && t.state !== "error" && t.taskId)
+        .filter(
+          (t) => t.state !== "completed" && t.state !== "error" && t.taskId,
+        )
         .map((t) => t.taskId);
 
       if (activeIds.length === 0) return;
@@ -76,8 +78,8 @@ export default function Home() {
                     speed: data.speed || null,
                     eta: data.eta || null,
                   }
-                : t
-            )
+                : t,
+            ),
           );
         } catch {
           // server might be down
@@ -96,9 +98,7 @@ export default function Home() {
 
     const alreadyActive = tasks.some(
       (t) =>
-        t.url === currentUrl &&
-        t.state !== "completed" &&
-        t.state !== "error"
+        t.url === currentUrl && t.state !== "completed" && t.state !== "error",
     );
     if (alreadyActive) {
       setUrl("");
@@ -138,8 +138,8 @@ export default function Home() {
           prev.map((t) =>
             t.url === currentUrl && t.taskId === ""
               ? { ...t, state: "error", error: data.error }
-              : t
-          )
+              : t,
+          ),
         );
         return;
       }
@@ -152,8 +152,8 @@ export default function Home() {
                 taskId: data.task_id,
                 state: data.status === "started" ? "downloading" : "queued",
               }
-            : t
-        )
+            : t,
+        ),
       );
 
       pollTask(data.task_id);
@@ -164,10 +164,11 @@ export default function Home() {
             ? {
                 ...t,
                 state: "error",
-                error: "Failed to connect to server. Is the Python backend running?",
+                error:
+                  "Failed to connect to server. Is the Python backend running?",
               }
-            : t
-        )
+            : t,
+        ),
       );
     }
   };
@@ -185,10 +186,10 @@ export default function Home() {
   };
 
   const activeTasks = tasks.filter(
-    (t) => t.state !== "completed" && t.state !== "error"
+    (t) => t.state !== "completed" && t.state !== "error",
   );
   const doneTasks = tasks.filter(
-    (t) => t.state === "completed" || t.state === "error"
+    (t) => t.state === "completed" || t.state === "error",
   );
 
   const stateLabel = (s: string) => {
@@ -208,15 +209,25 @@ export default function Home() {
       {/* ── Hero header ── */}
       <div className="hero">
         <div className="hero-icon">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
         </div>
         <h1>Video Downloader</h1>
         <p className="subtitle">
-          Save videos from YouTube, Instagram, TikTok, Twitter, and 1000+ sites — fast.
+          Save videos from YouTube, Instagram, TikTok, Twitter, and 1000+ sites
+          — fast.
         </p>
         <div className="hero-tags">
           <span className="hero-tag hero-tag-yt">YouTube</span>
@@ -271,22 +282,45 @@ export default function Home() {
         <div className="input-wrapper">
           <input
             type="text"
-            placeholder="Paste video URL here..."
+            placeholder="Paste a YouTube, TikTok, Instagram URL..."
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleDownload()}
             style={{ paddingRight: url ? "42px" : "20px" }}
           />
           <span className="input-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
             </svg>
           </span>
           {url && (
-            <button className="input-clear" onClick={() => setUrl("")} tabIndex={-1} aria-label="Clear URL">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            <button
+              className="input-clear"
+              onClick={() => setUrl("")}
+              tabIndex={-1}
+              aria-label="Clear URL"
+            >
+              <svg
+                width="10"
+                height="10"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             </button>
           )}
@@ -296,10 +330,20 @@ export default function Home() {
           onClick={handleDownload}
           disabled={!url.trim()}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ flexShrink: 0 }}
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
           {activeTasks.length > 0 ? "Add to Queue" : "Download"}
         </button>
@@ -308,14 +352,35 @@ export default function Home() {
       {/* ── Download options ── */}
       <div
         className="card"
-        style={{ padding: "16px 20px", marginBottom: "28px", display: "flex", flexDirection: "column", gap: "14px" }}
+        style={{
+          padding: "16px 20px",
+          marginBottom: "28px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "14px",
+        }}
       >
-        <p style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.8px", color: "rgba(255,255,255,0.3)", marginBottom: "2px" }}>
+        <p
+          style={{
+            fontSize: "0.75rem",
+            fontWeight: 700,
+            textTransform: "uppercase",
+            letterSpacing: "0.8px",
+            color: "rgba(255,255,255,0.3)",
+            marginBottom: "2px",
+          }}
+        >
           Download options
         </p>
         {/* Audio only */}
         <label className="toggle-row">
-          <span className="toggle-row-label" style={{ color: audioOnly ? "#c4b5fd" : "rgba(255,255,255,0.6)", fontWeight: audioOnly ? 600 : 400 }}>
+          <span
+            className="toggle-row-label"
+            style={{
+              color: audioOnly ? "#c4b5fd" : "rgba(255,255,255,0.6)",
+              fontWeight: audioOnly ? 600 : 400,
+            }}
+          >
             🎵 Audio only — download as M4A
           </span>
           <span className="toggle">
@@ -337,7 +402,14 @@ export default function Home() {
           <>
             <div style={{ height: 1, background: "rgba(255,255,255,0.06)" }} />
             <label className="toggle-row">
-              <span className="toggle-row-label" style={{ color: tvCompat ? "rgba(255,255,255,0.8)" : "rgba(255,255,255,0.4)" }}>
+              <span
+                className="toggle-row-label"
+                style={{
+                  color: tvCompat
+                    ? "rgba(255,255,255,0.8)"
+                    : "rgba(255,255,255,0.4)",
+                }}
+              >
                 📺 TV-compatible (H.264 · max 1080p) — plays on LCD/TV via USB
               </span>
               <span className="toggle">
@@ -456,17 +528,51 @@ export default function Home() {
           <ul className="history-list">
             {doneTasks.map((item, i) => (
               <li key={item.taskId || i}>
-                <span style={{ display: "flex", alignItems: "center", gap: "8px", overflow: "hidden" }}>
+                <span
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    overflow: "hidden",
+                  }}
+                >
                   {item.state === "completed" ? (
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <polyline points="20 6 9 17 4 12"/>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#34d399"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{ flexShrink: 0 }}
+                    >
+                      <polyline points="20 6 9 17 4 12" />
                     </svg>
                   ) : (
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#f87171"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{ flexShrink: 0 }}
+                    >
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
                     </svg>
                   )}
-                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <span
+                    style={{
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {item.title || item.filename || item.url}
                   </span>
                 </span>
@@ -481,11 +587,23 @@ export default function Home() {
 
       {/* ── Footer ── */}
       <footer className="site-footer">
-        <p className="footer-label">Open source · free to use · contributions welcome</p>
+        <p className="footer-label">
+          Open source · free to use · contributions welcome
+        </p>
         <p className="footer-label" style={{ marginTop: "-8px" }}>
           Made with <span style={{ color: "#f87171" }}>♥</span> by{" "}
-          <a href="https://www.linkedin.com/in/umar-tech-dev/" target="_blank" rel="noopener noreferrer"
-            style={{ color: "#a78bfa", textDecoration: "none", fontWeight: 600 }}>Umar</a>
+          <a
+            href="https://www.linkedin.com/in/umar-tech-dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              color: "#a78bfa",
+              textDecoration: "none",
+              fontWeight: 600,
+            }}
+          >
+            Umar
+          </a>
         </p>
         <div className="footer-links">
           <a
@@ -495,10 +613,20 @@ export default function Home() {
             className="footer-link footer-link-github"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.579.688.481C19.138 20.203 22 16.447 22 12.021 22 6.484 17.523 2 12 2z"/>
+              <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.579.688.481C19.138 20.203 22 16.447 22 12.021 22 6.484 17.523 2 12 2z" />
             </svg>
             Source Code
-            <span style={{ fontSize: "0.7rem", background: "rgba(255,255,255,0.1)", padding: "2px 7px", borderRadius: "10px", marginLeft: "2px" }}>⭐ Star</span>
+            <span
+              style={{
+                fontSize: "0.7rem",
+                background: "rgba(255,255,255,0.1)",
+                padding: "2px 7px",
+                borderRadius: "10px",
+                marginLeft: "2px",
+              }}
+            >
+              ⭐ Star
+            </span>
           </a>
           <a
             href="https://www.linkedin.com/in/umar-tech-dev/"
@@ -508,13 +636,12 @@ export default function Home() {
           >
             {/* LinkedIn icon */}
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
             </svg>
             LinkedIn
           </a>
         </div>
       </footer>
-
     </div>
   );
 }
