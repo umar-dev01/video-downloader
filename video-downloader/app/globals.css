@@ -127,6 +127,7 @@ h1 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  filter: drop-shadow(0 0 32px rgba(167, 139, 250, 0.4));
 }
 
 .subtitle {
@@ -134,7 +135,7 @@ h1 {
   color: rgba(255, 255, 255, 0.5);
   margin-bottom: 20px;
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.8;
   max-width: 420px;
 }
 
