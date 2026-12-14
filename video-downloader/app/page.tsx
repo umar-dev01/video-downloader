@@ -482,11 +482,15 @@ export default function Home() {
                     }}
                   >
                     <span
+                      title={task.title || task.url}
                       style={{
                         fontWeight: 600,
                         fontSize: "0.95rem",
                         lineHeight: 1.4,
-                        wordBreak: "break-all",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                        maxWidth: "72%",
                       }}
                     >
                       {task.title || task.url}
