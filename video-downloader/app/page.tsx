@@ -593,6 +593,7 @@ export default function Home() {
       <footer className="site-footer">
         <p className="footer-label">
           Open source · free to use · contributions welcome
+          <span style={{ marginLeft: "10px", padding: "2px 8px", borderRadius: "10px", background: "rgba(167,139,250,0.15)", border: "1px solid rgba(167,139,250,0.25)", color: "#a78bfa", fontSize: "0.7rem", fontWeight: 700 }}>v1.0</span>
         </p>
         <p className="footer-label" style={{ marginTop: "-8px" }}>
           Made with <span style={{ color: "#f87171" }}>♥</span> by{" "}
@@ -604,9 +605,13 @@ export default function Home() {
               color: "#a78bfa",
               textDecoration: "none",
               fontWeight: 600,
+              borderBottom: "1px solid transparent",
+              transition: "border-color 0.2s",
             }}
+            onMouseEnter={e => (e.currentTarget.style.borderBottomColor = "#a78bfa")}
+            onMouseLeave={e => (e.currentTarget.style.borderBottomColor = "transparent")}
           >
-            Umar
+            Umar Fazal
           </a>
         </p>
         <div className="footer-links">
