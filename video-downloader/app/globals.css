@@ -273,8 +273,9 @@ h1 {
   width: 3px;
   height: 14px;
   border-radius: 2px;
-  background: linear-gradient(180deg, #818cf8, #c084fc);
+  background: linear-gradient(180deg, #a78bfa, #e879f9);
   flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(167, 139, 250, 0.6);
 }
 
 /* ── Input group ─────────────────────────────────────────────── */

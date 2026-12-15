@@ -429,7 +429,9 @@ export default function Home() {
       {/* ── Active downloads ── */}
       {activeTasks.length > 0 && (
         <div className="card">
-          <h3 className="section-title">⬇️ Active — {activeTasks.length}</h3>
+          <h3 className="section-title">
+            Active Downloads — {activeTasks.length}
+          </h3>
 
           {activeTasks.map((task, i) => (
             <div
@@ -528,7 +530,7 @@ export default function Home() {
       {/* ── History ── */}
       {doneTasks.length > 0 && (
         <div className="card">
-          <h3 className="section-title">📋 History</h3>
+          <h3 className="section-title">Download History</h3>
           <ul className="history-list">
             {doneTasks.map((item, i) => (
               <li key={item.taskId || i}>
@@ -593,7 +595,20 @@ export default function Home() {
       <footer className="site-footer">
         <p className="footer-label">
           Open source · free to use · contributions welcome
-          <span style={{ marginLeft: "10px", padding: "2px 8px", borderRadius: "10px", background: "rgba(167,139,250,0.15)", border: "1px solid rgba(167,139,250,0.25)", color: "#a78bfa", fontSize: "0.7rem", fontWeight: 700 }}>v1.0</span>
+          <span
+            style={{
+              marginLeft: "10px",
+              padding: "2px 8px",
+              borderRadius: "10px",
+              background: "rgba(167,139,250,0.15)",
+              border: "1px solid rgba(167,139,250,0.25)",
+              color: "#a78bfa",
+              fontSize: "0.7rem",
+              fontWeight: 700,
+            }}
+          >
+            v1.0
+          </span>
         </p>
         <p className="footer-label" style={{ marginTop: "-8px" }}>
           Made with <span style={{ color: "#f87171" }}>♥</span> by{" "}
@@ -608,8 +623,12 @@ export default function Home() {
               borderBottom: "1px solid transparent",
               transition: "border-color 0.2s",
             }}
-            onMouseEnter={e => (e.currentTarget.style.borderBottomColor = "#a78bfa")}
-            onMouseLeave={e => (e.currentTarget.style.borderBottomColor = "transparent")}
+            onMouseEnter={(e) =>
+              (e.currentTarget.style.borderBottomColor = "#a78bfa")
+            }
+            onMouseLeave={(e) =>
+              (e.currentTarget.style.borderBottomColor = "transparent")
+            }
           >
             Umar Fazal
           </a>
