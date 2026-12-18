@@ -758,36 +758,51 @@ h1 {
 }
 
 /* ── Skeleton loading ────────────────────────────────────────── */
-@keyframes skeleton-pulse {
+@keyframes skeleton-shimmer {
   0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
+    background-position: -400px 0;
   }
   100% {
-    opacity: 1;
+    background-position: 400px 0;
   }
 }
 
 .skeleton {
-  background: rgba(255, 255, 255, 0.07);
   border-radius: 8px;
-  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(167, 139, 250, 0.14) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
 }
 
 .skeleton-line {
   height: 13px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.07);
-  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(167, 139, 250, 0.14) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
 }
 
 .skeleton-bar {
   height: 7px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
-  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(167, 139, 250, 0.14) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
   margin-bottom: 10px;
 }
 
@@ -796,8 +811,14 @@ h1 {
   width: 84px;
   height: 24px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.07);
-  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(167, 139, 250, 0.14) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
   flex-shrink: 0;
 }
 
@@ -806,7 +827,13 @@ h1 {
   width: 180px;
   height: 12px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.07);
-  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(167, 139, 250, 0.14) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
   vertical-align: middle;
 }
