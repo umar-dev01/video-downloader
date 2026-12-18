@@ -400,7 +400,13 @@ export default function Home() {
         {/* TV compatible */}
         {!audioOnly && (
           <>
-            <div style={{ height: 1, background: "rgba(255,255,255,0.06)" }} />
+            <div
+              style={{
+                height: 1,
+                background:
+                  "linear-gradient(90deg, transparent, rgba(167,139,250,0.3), transparent)",
+              }}
+            />
             <label className="toggle-row">
               <span
                 className="toggle-row-label"
